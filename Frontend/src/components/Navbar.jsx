@@ -1,50 +1,66 @@
 import { useState, useEffect } from "react";
-import Navlogo from '../assets/nav-logo.png';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHouse, faFutbol, faCalendarDays, faSquarePollVertical, faTrophy, faBarsStaggered, faXmark } from '@fortawesome/free-solid-svg-icons';
 import BannerLogo from './Bannerlogo';
 
+
+ 
+const links = [
+    { name: 'Home', icon: faHouse},
+    { name: 'Sports', icon: faFutbol},
+    { name: 'Schedule', icon: faCalendarDays},
+    { name: 'Results', icon: faSquarePollVertical},
+    { name: 'Leaderboard', icon: faTrophy},
+];
+
 export default function Navbar() {
+
+    const [ isOpen, setIsOpen ] = useState(false);
+    const [ activeLink, setActiveLink ] = useState('Home');
+
     return (
-        <div className="min-h-10 lg:min-h-32 flex justify-between">
+        <div className="min-h-10 lg:min-h-32 flex justify-between ">
             <div className="">
                 <BannerLogo />
             </div>
-            {/* <div className="flex flex-row ">
-                <div className="flex items-center">
-                    <img src={Navlogo} alt="" className="h-auto w-[60px] ml-5 max-w-full md:w-1/3 lg:ml-10 lg:mr-5 lg:w-20" />
-                </div>
-                <div className="flex w-full flex-row items-center justify-center gap-[0.05em] p-4 text-[20vw] text-white  lg:w-1/2 lg:justify-start lg:p-8 lg:text-[10.417vw] md:-ml-5">
-                    <div>
-                        <h1 className="-ml-[0.055em] text-4xl md:text-5xl font-extrabold leading-none tracking-widest">UOC</h1>
-                        <h1 className="text-xs md:text-sm font-bold leading-none tracking-[.3em] md:tracking-[0.440em]">FRESHERS</h1>
-                    </div>
 
-                    <div className="mt-2 h-[0.55em] md:h-[0.35em] w-[0.01em] bg-white shrink-0"></div>
+            <div className="flex lg:mr-20">
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle-menu"
+                    className="relative z-50 p-4 text-xl text-white hover:text-amber-400 lg:hidden"
+                >
+                    <FontAwesomeIcon icon={isOpen ? faXmark : faBarsStaggered } />
+                </button>
+                <ul className="hidden lg:flex items-center text-white gap-20 font-bold lg:gap-6 xl:gap-11">
+                    {links.map((link) => (
+                        <li key={link.name}>
+                           <a
+                            href="#"
+                            onClick={() => setActiveLink(link.name)}
+                            className={`flex items-center gap-2  tracking-wider transition duration-300 hover:-translate-y-1 hover:text-amber-300 ${
+                                activeLink === link.name ? ' text-amber-400 -translate-y-.5 pb-2' : 'border-transparent'
+                            }`}
+>
+                                <FontAwesomeIcon icon={link.icon} />
+                                {link.name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                {isOpen && (
+                    <ul className="fixed inset-0 z-40 bg-neutral-900 flex flex-col items-center justify-center gap-8 lg:hidden text-xl font-bold text-white">
+                        {links.map((link) => (
+                            <li key={link.name}>
+                                <a href="#" className="flex items-center gap-2 tracking-wider hover:text-amber-300 active:text-amber-200" onClick={() => setIsOpen(false)}>
+                                    <FontAwesomeIcon icon={link.icon} />
+                                    {link.name}
+                                </a>
+                            </li>
+                        ))} 
+                    </ul>
+                )}
 
-                    <div className="mt-2">
-                        <h1 className="text-[0.3em] md:text-[0.20em] font-extrabold leading-[0.967em]">20</h1>
-                        <h1 className="text-[0.3em] md:text-[0.20em] font-extrabold leading-[0.967em]">26</h1>
-                    </div>
-                </div>
-            </div> */}
-
-            <div className="flex mr-20">
-                {/* <ul className="flex items-center text-white gap-20">
-                    <li className="">
-                        <a href="#" className="">Home</a>
-                    </li>
-                    <li className="">
-                        <a href="#" className="">Sports</a>
-                    </li>
-                    <li className="">
-                        <a href="#" className="">Schedule</a>
-                    </li>
-                    <li className="">
-                        <a href="#" className="">Results</a>
-                    </li>
-                    <li className="">
-                        <a href="#" className="">Leaderboard</a>
-                    </li>
-                </ul> */}
             </div>
         </div>
     );
