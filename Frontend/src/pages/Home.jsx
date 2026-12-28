@@ -16,7 +16,7 @@ export default function Home() {
                 {/* Logo */}
                 
                 <div className="flex w-full flex-col items-center justify-center lg:w-1/2">
-                    <img src={logo} alt="" className="h-auto w-1/2 max-w-full md:w-1/3 lg:ml-10 lg:mr-5 lg:w-3/5  opacity-5" />
+                    <img src={logo} alt="" className="h-auto w-60 max-w-full md:w-1/3 lg:ml-10 lg:mr-5 lg:w-3/5 opacity-5 mb-5 md:mb-0" />
                 </div>
 
                 {/* Banner */}
@@ -26,7 +26,14 @@ export default function Home() {
                     <div className="relative flex items-center gap-[0.12em]">
 
                         <div className="pb-4">
-                            <h1 className="text-[9px] tracking-[11px] md:text-xs md:tracking-[35px] text-amber-100">WELCOME TO</h1>
+                            <div className="pr-[0.2em]">
+                                <p className="sr-only">Welcome to</p>
+                                <div aria-hidden="true" className="flex justify-between text-[length:max(8px,0.08em)] text-amber-100">
+                                    {"WELCOME TO".split("").map((letter, index) => (
+                                        <span key={index}>{letter === " " ? "\u00A0" : letter}</span>
+                                    ))}
+                                </div>
+                            </div>
                             <h1 className="-ml-[0.055em] text-[1.1em] font-extrabold leading-none tracking-widest animate-fade-up">UOC</h1>
                             <h1 className="text-[0.26em] font-bold leading-none tracking-[0.646em] animate-fade-up">FRESHERS</h1>
                         </div>
