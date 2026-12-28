@@ -16,7 +16,7 @@ export default function Home() {
                 {/* Logo */}
                 
                 <div className="flex w-full flex-col items-center justify-center lg:w-1/2">
-                    <img src={logo} alt="" className="h-auto w-60 max-w-full md:w-1/3 lg:ml-10 lg:mr-5 lg:w-3/5 opacity-5 mb-5 md:mb-0" />
+                    <img src={logo} alt="" className="h-auto w-60 max-w-full md:w-1/3 lg:ml-10 lg:mr-5 lg:w-3/5 opacity-5 -mt-15 md:-mt-0 mb-5 md:mb-0" />
                 </div>
 
                 {/* Banner */}
